@@ -4,7 +4,7 @@ A lightweight web-based SSH terminal. It bridges a browser terminal (xterm.js) t
 
 ## Features
 
-- Browser-based terminal powered by [xterm.js](https://xtermjs.org/)
+- Browser-based terminal powered by [xterm.js](https://xtermjs.org/) (loaded from CDN)
 - WebSocket bridge between the front-end and the SSH client
 - Password-based authentication
 - Interactive prompts for username and password when they are omitted
@@ -73,17 +73,19 @@ The `Reconnect` button resets the session and returns to the connect prompt.
 
 ```
 .
-├── index.html                 # Web page shell
+├── index.html                 # Web page shell (loads xterm.js from CDN)
 ├── app.js                     # Front-end terminal, command parser and WebSocket client
 ├── server.py                  # aiohttp back-end: HTTP + WebSocket + SSH bridge
 ├── style.css                  # Page styles
 ├── readme.css                 # Additional styles for the README
 ├── requirements.txt           # Python dependencies
-├── start.sh                   # Convenience start script
-└── vendor/
-    ├── xterm.min.js           # xterm.js terminal library
-    └── xterm-addon-fit.min.js# xterm fit add-on
+└── start.sh                   # Convenience start script
 ```
+
+The front-end terminal libraries are loaded from jsDelivr CDN:
+
+- `xterm@5.3.0/lib/xterm.min.js`
+- `xterm-addon-fit@0.8.0/lib/xterm-addon-fit.min.js`
 
 ## Security notes
 
